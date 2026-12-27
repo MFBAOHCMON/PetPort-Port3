@@ -132,6 +132,102 @@
   }, 5000)
 
   draw()
+
+  let rockName = localStorage.getItem('rockName') || 'unnamed rock'
+  let accessory = localStorage.getItem('accessory') || ''
+
+  const nameText = document.createElement('p')
+  nameText.id = 'rockName'
+  nameText.textContent = rockName
+  nameText.style.fontWeight = '900'
+  nameText.style.fontSize = '22px'
+  nameText.style.margin = '5px'
+  document.getElementById('talk').after(nameText)
+
+  const accessoryDiv = document.createElement('div')
+  accessoryDiv.id = 'accessory'
+  accessoryDiv.textContent = accessory
+  accessoryDiv.style.fontSize = '60px'
+  accessoryDiv.style.height = '70px'
+  accessoryDiv.style.marginBottom = '-55px'
+  accessoryDiv.style.position = 'relative'
+  accessoryDiv.style.zIndex = '2'
+  accessoryDiv.style.pointerEvents = 'none'
+  document.getElementById('rock').before(accessoryDiv)
+
+  const nameInput = document.createElement('input')
+  nameInput.placeholder = 'name ur rock'
+  nameInput.style.fontFamily = 'inherit'
+  nameInput.style.padding = '12px'
+  nameInput.style.margin = '5px'
+  document.getElementById('sleepBtn').after(nameInput)
+
+  const nameBtn = document.createElement('button')
+  nameBtn.textContent = 'NAME'
+  nameInput.after(nameBtn)
+
+  nameBtn.addEventListener('click', () => {
+   if (nameInput.value.trim()) {
+    rockName = nameInput.value.trim()
+   }
+   nameText.textContent = rockName
+   localStorage.setItem('rockName', rockName)
+   document.getElementById('talk').textContent = 'i am ' + rockName
+  })
+
+  const hatBtn = document.createElement('button')
+  hatBtn.textContent = 'HAT'
+  nameBtn.after(hatBtn)
+
+  hatBtn.addEventListener('click', () => {
+   accessory = '\u{1F3A9}'
+   accessoryDiv.textContent = accessory
+   localStorage.setItem('accessory', accessory)
+   happy += 2
+   talk()
+   bounce()
+   draw()
+  })
+
+  const shadesBtn = document.createElement('button')
+  shadesBtn.textContent = 'SHADES'
+  hatBtn.after(shadesBtn)
+
+  shadesBtn.addEventListener('click', () => {
+   accessory = '\u{1F576}\u{FE0F}'
+   accessoryDiv.textContent = accessory
+   localStorage.setItem('accessory', accessory)
+   happy += 2
+   talk()
+   bounce()
+   draw()
+  })
+
+  const bowBtn = document.createElement('button')
+  bowBtn.textContent = 'BOW'
+  shadesBtn.after(bowBtn)
+
+  bowBtn.addEventListener('click', () => {
+   accessory = '\u{1F380}'
+   accessoryDiv.textContent = accessory
+   localStorage.setItem('accessory', accessory)
+   happy += 2
+   talk()
+   bounce()
+   draw()
+  })
+
+  const noneBtn = document.createElement('button')
+  noneBtn.textContent = 'NONE'
+  bowBtn.after(noneBtn)
+
+  noneBtn.addEventListener('click', () => {
+   accessory = ''
+   accessoryDiv.textContent = accessory
+   localStorage.setItem('accessory', accessory)
+   talk()
+   draw()
+  })
  </script>
 </body>
 
