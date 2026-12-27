@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>PetPort</title>
+</head>
+<style>
+  body {
+   margin: 0;
+   padding: 20px;
+   background: #efebe9;
+   font-family: 'Courier New', monospace;
+   text-align: center;
+  }
+
+  #rock {
+   font-size: 120px;
+   cursor: pointer;
+   transition: transform 0.2s;
+  }
+
+  button {
+   font-family: inherit;
+   font-weight: 900;
+   padding: 12px 18px;
+   margin: 5px;
+   cursor: pointer;
+  }
+
+  .bar {
+   width: 300px;
+   height: 20px;
+   background: #ddd;
+   margin: 5px auto;
+  }
+
+  .fill {
+   height: 100%;
+   background: green;
+  }
+
+  #link {
+   color: black;
+  }
+</style>
+
+<body>
+ <h1>PET ROCK!</h1>
+ <a id = "link" href="port.html">+-----+Port Series+-----+</a>
+ <p>click rock to pet it</p>
+ <div id="rock">🪨</div>
+ <p id="talk">...</p>
+ <p>Happiness</p>
+ <div class="bar">
+  <div class="fill" id="happyBar"></div>
+ </div>
+ <p>Hunger</p>
+ <div class="bar">
+  <div class="fill" id="hungerBar" style="background:orange"></div>
+ </div>
+ <button id="feedBtn">FEED PEBBLES</button>
+ <button id="playBtn">PLAY</button>
+ <button id="sleepBtn">SLEEP</button>
+ <p id="age"></p>
+ <div class="credit">made by MFBAOHCMON :3</div>
+</body>
+<script>
+  let happy = Number(localStorage.getItem('happy')) || 50
+  let hunger = Number(localStorage.getItem('hunger')) || 50
+  let age = Number(localStorage.getItem('age')) || 0
+
+ const sayings = ['...', 'nice', 'i am rock', 'more pebbles pls', 'z z z', 'i love u (silently)']
+
+ function talk() {
+   document.getElementById('talk').textContent = sayings[Math.floor(Math.random() * sayings.length)]
+  }
+
+document.getElementById('rock').addEventListener('click  ', () => {
+   happy += 5
+   talk()
+   bounce()
+   draw()
+  })
+
+  document.getElementById('feedBtn').addEventListener('click', () => {
+   hunger -= 20
+   happy += 3
+   talk()
+   draw()
+  })
+
+  document.getElementById('playBtn').addEventListener('click', () => {
+   happy += 10
+   hunger += 10
+   bounce()
+   draw()
+  })
+
+  document.getElementById('sleepBtn').addEventListener('click', () => {
+   age++
+   happy += 5
+   hunger += 15
+   document.getElementById('talk').textContent = 'z z z'
+   draw()
+  })
+
+</script>
+</html>
