@@ -10,6 +10,7 @@ A pet rock game made for my port series
 ## How to run(choose one):
 1. Go to the [Live Demo](https://mfbaohcmon.github.io/PetPort-Port3/)(recommended )
 2. Download the [repo](https://github.com/MFBAOHCMON/PetPort-Port3) and run the html file by double clicking it
+<img width="364" height="444" alt="image" src="https://github.com/user-attachments/assets/973520f8-4b02-4ea9-9b38-b610e31a9b6f" />
 
 ## What is the port series
 
