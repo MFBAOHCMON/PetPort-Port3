@@ -4,9 +4,8 @@
 <head>
  <meta charset="UTF-8">
  <meta name="viewport" content="width=device-width, initial-scale=1.0">
- <title>PetPort</title>
-</head>
-<style>
+ <title>Pet Rock!</title>
+ <style>
   body {
    margin: 0;
    padding: 20px;
@@ -40,15 +39,11 @@
    height: 100%;
    background: green;
   }
-
-  #link {
-   color: black;
-  }
-</style>
+ </style>
+</head>
 
 <body>
  <h1>PET ROCK!</h1>
- <a id = "link" href="port.html">+-----+Port Series+-----+</a>
  <p>click rock to pet it</p>
  <div id="rock">🪨</div>
  <p id="talk">...</p>
@@ -65,19 +60,43 @@
  <button id="sleepBtn">SLEEP</button>
  <p id="age"></p>
  <div class="credit">made by MFBAOHCMON :3</div>
-</body>
-<script>
+
+ <script>
   let happy = Number(localStorage.getItem('happy')) || 50
   let hunger = Number(localStorage.getItem('hunger')) || 50
   let age = Number(localStorage.getItem('age')) || 0
 
- const sayings = ['...', 'nice', 'i am rock', 'more pebbles pls', 'z z z', 'i love u (silently)']
+  const sayings = ['...', 'nice', 'i am rock', 'more pebbles pls', 'z z z', 'i love u (silently)']
 
- function talk() {
+  function draw() {
+   if (happy > 100) happy = 100
+   if (happy < 0) happy = 0
+   if (hunger > 100) hunger = 100
+   if (hunger < 0) hunger = 0
+
+   document.getElementById('happyBar').style.width = happy + '%'
+   document.getElementById('hungerBar').style.width = hunger + '%'
+   document.getElementById('age').textContent = 'Age: ' + age + ' days'
+   document.getElementById('rock').textContent = happy > 70 ? '🪨✨' : happy < 30 ? '🪨💢' : '🪨'
+
+   localStorage.setItem('happy', happy)
+   localStorage.setItem('hunger', hunger)
+   localStorage.setItem('age', age)
+  }
+
+  function talk() {
    document.getElementById('talk').textContent = sayings[Math.floor(Math.random() * sayings.length)]
   }
 
-document.getElementById('rock').addEventListener('click  ', () => {
+  function bounce() {
+   const r = document.getElementById('rock')
+   r.style.transform = 'scale(1.15) rotate(-3deg)'
+   setTimeout(() => {
+    r.style.transform = 'scale(1)'
+   }, 200)
+  }
+
+  document.getElementById('rock').addEventListener('click', () => {
    happy += 5
    talk()
    bounce()
@@ -106,5 +125,14 @@ document.getElementById('rock').addEventListener('click  ', () => {
    draw()
   })
 
-</script>
+  setInterval(() => {
+   hunger += 1
+   happy -= 1
+   draw()
+  }, 5000)
+
+  draw()
+ </script>
+</body>
+
 </html>
